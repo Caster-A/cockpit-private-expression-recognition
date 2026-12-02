@@ -61,3 +61,5 @@ Pins 在各身份内按固定哈希顺序划分，约 60% 用于 gallery 注册�
 | celeba-hq | train 27974，val 2000 | 26 | 0 | 0 |
 | fer2013 | test 7065，train 24223，val 2689 | 1750 | 160 | 140 |
 | pins | dev 3463，gallery 10607，test 3463 | 1 | 0 | 105 |
+
+身份组已提供[原图身份识别基线及复现命令](IDENTITY.md)。
