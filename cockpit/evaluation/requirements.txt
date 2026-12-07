@@ -1,0 +1,3 @@
+-r ../anonymization/requirements.txt
+-r ../expression/requirements.txt
+onnx==1.18.0
