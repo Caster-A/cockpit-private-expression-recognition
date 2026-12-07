@@ -18,20 +18,26 @@ class Encoder:
         self.net = cv2.dnn.readNetFromONNX(str(MODELS / "w600k_mbf.onnx"))
         self.aligner = cv2.FaceRecognizerSF.create(str(MODELS / "w600k_mbf.onnx"), "")
 
-    def encode(self, path):
-        image = cv2.imread(str(path))
-        if image is None:
-            return None, "read_failed"
+    def detect(self, image):
         h, w = image.shape[:2]
         scale = 256 / max(w, h)
         small = cv2.resize(image, (max(1, round(w * scale)), max(1, round(h * scale))))
         self.detector.setInputSize((small.shape[1], small.shape[0]))
         _, faces = self.detector.detect(small)
         if faces is None:
-            return None, "no_face"
+            return None
         face = max(faces, key=lambda f: f[2] * f[3]).copy()
         face[:14:2] *= w / small.shape[1]
         face[1:14:2] *= h / small.shape[0]
+        return face
+
+    def encode(self, path):
+        image = cv2.imread(str(path))
+        if image is None:
+            return None, "read_failed"
+        face = self.detect(image)
+        if face is None:
+            return None, "no_face"
         crop = self.aligner.alignCrop(image, face)
         blob = cv2.dnn.blobFromImage(crop, 1 / 127.5, (112, 112), (127.5,) * 3, swapRB=True)
         self.net.setInput(blob)
