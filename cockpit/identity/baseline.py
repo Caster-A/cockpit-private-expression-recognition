@@ -32,7 +32,9 @@ class Encoder:
         return face
 
     def encode(self, path):
-        image = cv2.imread(str(path))
+        return self.encode_image(cv2.imread(str(path)))
+
+    def encode_image(self, image):
         if image is None:
             return None, "read_failed"
         face = self.detect(image)
