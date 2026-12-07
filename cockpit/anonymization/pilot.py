@@ -31,13 +31,15 @@ def forward(net, array):
     return net.run(None, {net.get_inputs()[0].name: array})[0]
 
 
-def source_vector(encoder):
+def source_vector(encoder, mixed=False):
     recognizer = load("arcface_w600k_r50")
     converter = load("crossface_simswap")
     embeddings = []
     ids = []
     for row in records("celeba-hq"):
         if row["split"] != "train":
+            continue
+        if mixed and row["label"] != ("female" if len(ids) < 4 else "male"):
             continue
         image = cv2.imread(str(CELEBA / row["sample_id"]))
         face = encoder.detect(image)
